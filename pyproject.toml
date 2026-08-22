@@ -3,9 +3,17 @@ name = "caia-metrics"
 version = "0.1.0"
 description = "Shared Prometheus metrics factory + registry for CAIA services (extracted from 6 apps)."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
-authors = [{ name = "CAIA Contributors" }]
+authors = [{ name = "Prakash Gbid" }]
+keywords = ["prometheus", "metrics", "observability", "monitoring"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 dependencies = ["prometheus_client>=0.20.0"]
 
 [project.optional-dependencies]
@@ -20,3 +28,14 @@ packages = ["src/caia_metrics"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/prakashgbid/caia-metrics"
+Repository = "https://github.com/prakashgbid/caia-metrics"
+Issues = "https://github.com/prakashgbid/caia-metrics/issues"
+Changelog = "https://github.com/prakashgbid/caia-metrics/releases"
+
+[tool.semantic_release]
+version_toml = ["pyproject.toml:project.version"]
+branch = "main"
+build_command = "pip install build && python -m build"
